@@ -1,0 +1,179 @@
+MAIN_ACTIVITY.JAVA
+
+
+
+/*
+ * Student Name: [Yash Parmar]
+ * Roll No / ID: [92400527099]
+ * Project: ListViewExample - ListView with Custom Design
+ */
+
+
+package com.example.listviewexample;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.ListView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import java.util.ArrayList;
+
+public class MainActivity extends AppCompatActivity {
+
+    // Declaration
+    ListView list;
+    ArrayAdapter<String> arrayAdapter;
+    ArrayList<String> arrayList;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        // Referencing
+        list = findViewById(R.id.listview);
+
+        // Dataset
+        arrayList = new ArrayList<>();
+        arrayList.add("Apple");
+        arrayList.add("Mango");
+        arrayList.add("Guava");
+        arrayList.add("Banana");
+        arrayList.add("Pineapple");
+        arrayList.add("Kiwi");
+        // Dataset
+        arrayList = new ArrayList<>();
+        arrayList.add("Apple");
+        arrayList.add("Mango");
+        arrayList.add("Guava");
+        arrayList.add("Banana");
+        arrayList.add("Pineapple");
+        arrayList.add("Kiwi");
+        arrayList.add("Apple");
+        arrayList.add("Mango");
+        arrayList.add("Guava");
+        arrayList.add("Banana");
+        arrayList.add("Pineapple");
+        arrayList.add("Kiwi");
+        arrayList.add("Apple");
+        arrayList.add("Mango");
+        arrayList.add("Guava");
+        arrayList.add("Banana");
+        arrayList.add("Pineapple");
+        arrayList.add("Kiwi");
+
+        // Adapter with 3 Parameters
+//        arrayAdapter = new ArrayAdapter<>(
+//                this,
+//                android.R.layout.simple_list_item_1,
+//                arrayList
+//        );
+
+        // Adapter with 4 Parameters
+
+        // Adapter with 4 Parameters
+        arrayAdapter = new ArrayAdapter<>(
+                this,
+                R.layout.custom,
+                R.id.c_t_data,
+                arrayList
+        );
+
+        // Setting Data to adapter
+        list.setAdapter(arrayAdapter);
+
+        // Listener on Clicked item on list
+        list.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                String item = parent.getItemAtPosition(position).toString();
+                Toast.makeText(MainActivity.this, "" + item, Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+}
+
+
+
+
+
+CUSTOM.XML
+
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="5dp">
+
+        <ImageView
+            android:id="@+id/c_i_profile"
+            android:layout_width="50sp"
+            android:layout_height="50sp"
+            android:src="@drawable/ic_launcher_background"
+            android:layout_marginLeft="10sp"
+            />
+
+        <TextView
+            android:id="@+id/c_t_data"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_toRightOf="@+id/c_i_profile"
+            android:text="Data"
+            android:textSize="20sp"
+            android:layout_marginLeft="10sp"
+            />
+
+        <TextView
+            android:id="@+id/c_t_bdata"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/c_t_data"
+            android:layout_marginLeft="10sp"
+            android:layout_toRightOf="@+id/c_i_profile"
+            android:text="bottomdata"
+            />
+
+    </RelativeLayout>
+
+</LinearLayout>
+
+
+
+
+
+
+
+
+ACTIVITY_MAIN.XML
+
+
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".MainActivity">
+
+    <ListView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:id="@+id/listview"
+        />
+
+</LinearLayout>
