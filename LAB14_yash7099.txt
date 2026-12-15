@@ -1,0 +1,138 @@
+/*
+ * Student Name: [Yash Parmar]
+ * Roll No / ID: [92400527099]
+ * Project: Lab14 CheckBox_Switch_ToggleButton
+ */
+
+
+ACTIVITY_MAIN.XML
+
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Hello World!"
+        android:textSize="20sp" />
+
+    <CheckBox
+        android:id="@+id/checkBox"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Change Font Size"
+        android:textSize="20sp" />
+
+    <ToggleButton
+        android:id="@+id/togglButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textOff="Increase Font Size"
+        android:textOn="Decrease Font Size" />
+
+    <Switch
+        android:id="@+id/switchBtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Change font size"
+        android:textSize="20sp" />
+
+</LinearLayout>
+
+
+
+
+
+MAINACTIVITY.JAVA
+
+
+
+
+package com.example.checkbox_switch_togglebutton;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.CheckBox;
+import android.widget.CompoundButton;
+import android.widget.Switch;
+import android.widget.TextView;
+import android.widget.ToggleButton;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class MainActivity extends AppCompatActivity {
+
+    TextView tv;
+    CheckBox cb;
+    ToggleButton tb;
+    Switch sw;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+        tv = findViewById(R.id.textView);
+        cb = findViewById(R.id.checkBox);
+        tb = findViewById(R.id.togglButton);
+        sw = findViewById(R.id.switchBtn);
+
+
+
+        cb.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // In this we are using is Checked Method of Checkbox directly
+                if (cb.isChecked()) {
+                    tv.setTextSize(30);
+                } else {
+                    tv.setTextSize(20);
+                }
+            }
+        });
+
+        tb.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                if (isChecked) {
+                    tv.setTextSize(30);
+                } else {
+                    tv.setTextSize(28);
+                }
+            }
+        });
+
+        sw.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                if (isChecked) {
+                    tv.setTextSize(30);
+                } else {
+                    tv.setTextSize(28);
+                }
+            }
+        });
+    }
+}
+
