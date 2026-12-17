@@ -1,0 +1,93 @@
+
+/*
+ * Student Name: [Yash Parmar]
+ * Roll No / ID: [92400527099]
+ * Project: Lab15 Auto_MultiautocompletetTextView
+ */
+
+
+
+
+
+
+
+ACTIVITY_MAIN.JAVA
+
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    tools:context=".MainActivity">
+
+    <AutoCompleteTextView
+        android:id="@+id/autocomplete_tv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:hint="Name of a Country"
+        />
+
+    <MultiAutoCompleteTextView
+        android:id="@+id/multi_autocomplete_tv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:hint="Name of Countries"
+        />
+
+</LinearLayout>
+
+
+
+
+
+MAINACTIVITY.JAVA
+
+
+
+package com.example.auto_multiautocompletettextview;
+
+import android.os.Bundle;
+import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
+import android.widget.MultiAutoCompleteTextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    AutoCompleteTextView atv;
+    MultiAutoCompleteTextView mtv;
+    ArrayAdapter arrayAdapter;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        String country[] = {"India","Australia","Fiji","USA"};
+
+        atv = findViewById(R.id.autocomplete_tv);
+        mtv = findViewById(R.id.multi_autocomplete_tv);
+
+        arrayAdapter = new ArrayAdapter(
+                MainActivity.this,
+                android.R.layout.simple_list_item_1,
+                country
+        );
+
+        // Threshold used for number of lletters
+        atv.setThreshold(2);
+        atv.setAdapter(arrayAdapter);
+
+        mtv.setThreshold(2);
+        // Tokenizer method used to define multiple tokens in one textview.
+        mtv.setTokenizer(new MultiAutoCompleteTextView.CommaTokenizer());
+        mtv.setAdapter(arrayAdapter);
+    }
+}
