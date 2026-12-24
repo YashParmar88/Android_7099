@@ -1,0 +1,101 @@
+ * Name: Yash Parmar
+ * Enrollment No: 92400527099
+
+
+1. LAB - 6
+Subject: BCA - 6 (Android)   |   Date: Oct 27, 2026
+Aim / Definition:
+Create an application to demonstrate Android Activity Life Cycle.
+activity_main.xml
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Android Activity Life Cycle"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="12dp" />
+
+    <TextView
+        android:id="@+id/tvLifecycleLog"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Lifecycle Events:\n"
+        android:textSize="16sp" />
+
+</LinearLayout>
+MainActivity.java
+package com.example.activitylifecycle;
+
+import android.os.Bundle;
+import android.util.Log;
+import android.widget.TextView;
+import android.widget.Toast;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    private static final String TAG = "ActivityLifecycle";
+    private TextView tvLifecycleLog;
+
+    private void logEvent(String event) {
+        Log.d(TAG, event + " invoked");
+        Toast.makeText(this, event + " invoked", Toast.LENGTH_SHORT).show();
+        if (tvLifecycleLog != null) {
+            tvLifecycleLog.append(event + "()\n");
+        }
+    }
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        tvLifecycleLog = findViewById(R.id.tvLifecycleLog);
+        logEvent("onCreate");
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        logEvent("onStart");
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        logEvent("onResume");
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        logEvent("onPause");
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        logEvent("onStop");
+    }
+
+    @Override
+    protected void onRestart() {
+        super.onRestart();
+        logEvent("onRestart");
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        logEvent("onDestroy");
+    }
+}

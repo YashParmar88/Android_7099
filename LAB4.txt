@@ -1,0 +1,47 @@
+ * Name: Yash Parmar
+ * Enrollment No: 92400527099
+
+
+1. LAB - 4
+
+Subject: BCA - 6 (Android)   |   Date: Oct 27, 2026
+
+Aim / Definition:
+Create "Hello World" application. That will display "Hello World" in the middle of the screen also change the text color and background color of the text
+activity_main.xml
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:id="@+id/tvHello"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Hello World"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:background="#673AB7"
+        android:padding="16dp" />
+
+</LinearLayout>
+MainActivity.java
+package com.example.helloworldapp;
+
+import android.os.Bundle;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+    }
+}

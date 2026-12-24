@@ -1,0 +1,41 @@
+1. LAB - 2
+ * Name: Yash Parmar
+ * Enrollment No: 92400527099
+
+
+Aim / Definition:
+Installing "Android Studio IDE" and "Android SDK"
+Steps to Install Android Studio IDE and Android SDK
+1. System Requirements Check:
+   - OS: Windows 10/11 (64-bit), macOS, or Linux (64-bit)
+   - RAM: Minimum 8 GB (16 GB recommended)
+   - Disk Space: Minimum 8 GB free space (IDE + Android SDK + Emulator)
+   - CPU: x86_64 processor with Hardware Virtualization (Intel VT-x / AMD-V)
+
+2. Download Android Studio IDE:
+   - Visit https://developer.android.com/studio
+   - Download the latest stable installer for your operating system (e.g., android-studio-*.exe on Windows).
+
+3. Install Android Studio:
+   - Run the downloaded installer.
+   - Select "Android Studio" and "Android Virtual Device (AVD)" components.
+   - Choose the installation location (default: C:\Program Files\Android\Android Studio) and complete the wizard.
+
+4. First-Time Setup & Android SDK Installation:
+   - Launch Android Studio and select "Standard" setup type.
+   - Choose UI theme (Light / Darcula) and verify SDK components:
+     * Android SDK Platform (latest API level, e.g., API 34 / 35)
+     * Android SDK Build-Tools
+     * Android SDK Platform-Tools (includes adb, fastboot)
+     * Android Emulator
+     * Android SDK Command-line Tools
+   - Accept all license agreements and click Finish to download and install the SDK.
+
+5. Configure Environment Variables (Optional / Recommended):
+   - Set ANDROID_HOME = C:\Users\<Username>\AppData\Local\Android\Sdk
+   - Add %ANDROID_HOME%\platform-tools and %ANDROID_HOME%\emulator to System PATH.
+
+6. Verify Installation & Create Virtual Device (AVD):
+   - Open Tools -> Device Manager -> Create Virtual Device (e.g., Pixel 6, API 34).
+   - Open terminal and run: adb --version
+   - Create a new "Empty Views Activity" project and click Run to verify the emulator boots properly.
