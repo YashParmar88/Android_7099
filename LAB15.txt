@@ -1,0 +1,68 @@
+ * Name: Yash Parmar
+ * Enrollment No: 92400527099 *
+
+
+Android Studio – Auto & Multi Auto Complete TextView
+1. 1. MainActivity.java
+package com.example.auto_multiautocompletet;
+
+import android.os.Bundle;
+import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
+import android.widget.MultiAutoCompleteTextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    AutoCompleteTextView atv;
+    MultiAutoCompleteTextView mtv;
+    ArrayAdapter<String> arrayAdapter;
+
+    String[] country = {"India", "Australia", "USA", "UK", "Brazil", "America", "Newzelend"};
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        atv = findViewById(R.id.atv);
+        mtv = findViewById(R.id.mtv);
+
+        arrayAdapter = new ArrayAdapter<>(
+                MainActivity.this,
+                android.R.layout.simple_list_item_1,
+                country
+        );
+
+        atv.setThreshold(2);
+        atv.setAdapter(arrayAdapter);
+
+        mtv.setThreshold(2);
+        mtv.setTokenizer(new MultiAutoCompleteTextView.CommaTokenizer());
+        mtv.setAdapter(arrayAdapter);
+    }
+}
+2. 2. activity_main.xml
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <AutoCompleteTextView
+        android:id="@+id/atv"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Country" />
+
+    <MultiAutoCompleteTextView
+        android:id="@+id/mtv"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:hint="Countries" />
+
+</LinearLayout>
